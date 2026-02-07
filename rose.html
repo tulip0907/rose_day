@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: pink;
+    font-family: 'Patrick Hand', cursive;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  h1 {
+    font-size: 42px;
+    color: #b3003b;
+    margin-bottom: 20px;
+    z-index: 2;
+  }
+
+  img {
+    width: 220px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    z-index: 2;
+    animation: pulse 2.5s infinite;
+  }
+
+  /* 💓 Image pulse */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  /* 🌹 Bloom on tap */
+  .rose {
+    position: fixed;
+    font-size: 32px;
+    animation: bloom 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  @keyframes bloom {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+  }
+
+  /* 💖 Falling hearts */
+  .heart {
+    position: fixed;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-40px); }
+    to { transform: translateY(100vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Happy Rose Day 🌹<br>Bhuu baby 💖</h1>
+
+<img id="roseImg"
+     src="https://i.pinimg.com/236x/d6/4d/73/d64d73190b7bd71def2d8fd82f3f708f.jpg"
+     alt="Rose">
+
+<!-- 🌸 Soft tap sound -->
+<audio id="tapSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e8c3d0c3f.mp3?filename=soft-click-121530.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const sound = document.getElementById("tapSound");
+
+  // 🔁 Auto slow heart rain (background)
+  setInterval(() => {
+    const hearts = ["💖","💘","💕","💗"];
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }, 600);
+
+  // 🌹 Tap anywhere → rose bloom + sound
+  document.addEventListener("click", (e) => {
+    sound.currentTime = 0;
+    sound.play().catch(()=>{});
+
+    const rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerText = "🌹";
+    rose.style.left = e.clientX - 10 + "px";
+    rose.style.top = e.clientY - 20 + "px";
+    document.body.appendChild(rose);
+    setTimeout(() => rose.remove(), 900);
+  });
+</script>
+
+</body>
+</html>
